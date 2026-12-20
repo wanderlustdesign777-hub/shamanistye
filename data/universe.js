@@ -30,8 +30,10 @@ window.UNIVERSE_DATA = {
     poster: "assets/frames/extra_proposal.jpg",
     // Ссылка на Яндекс.Диск (работает в РФ без VPN — смотреть и скачать)
     yandexDiskUrl: "https://disk.yandex.ru/i/pWPm-MB1s6dDGA",
-    // Ссылка для встраивания плеера прямо на страницу (VK Видео, доступ только по ссылке):
-    videoEmbedUrl: "https://vkvideo.ru/video_ext.php?oid=-244387189&id=456239017&hash=a18cfa5e5e41750d&hd=3",
+    // Прямая ссылка на MP4 в GitHub Releases (родной HTML5-плеер — работает везде без VPN и без ограничений!):
+    videoDirectUrl: "https://github.com/wanderlustdesign777-hub/shamanistye/releases/download/v1.0/shamanistye_ep1.mp4",
+    // Запасные варианты (если когда-то понадобятся):
+    videoEmbedUrl: "",
     vkEmbedUrl: "",
     description:
       "Пока «кожаные» ушли на свадьбу, пять пушистых заговорщиков остаются дома. Главный режиссёр Добби с красного пуфа рассказывает всю правду: от легендарного сообщения на сайте знакомств и Хэллоуина до больницы за 150 тыщ, путешествия к хоббитам и самого трогательного предложения в мире."
