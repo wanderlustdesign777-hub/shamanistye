@@ -173,8 +173,21 @@
   document.getElementById("movie-download-btn").href = DATA.movie.yandexDiskUrl;
 
   const playerBox = document.getElementById("movie-player-box");
+  const directUrl = DATA.movie.videoDirectUrl;
   const embedUrl = DATA.movie.videoEmbedUrl || DATA.movie.vkEmbedUrl;
-  if (embedUrl) {
+  if (directUrl) {
+    playerBox.innerHTML = `
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        poster="${DATA.movie.poster}"
+        src="${directUrl}"
+      >
+        Ваш браузер не поддерживает воспроизведение видео.
+      </video>
+    `;
+  } else if (embedUrl) {
     playerBox.innerHTML = `
       <iframe
         src="${embedUrl}"
