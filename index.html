@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вселенная Шаманистых — LA creative agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated magical stardust background -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- ==================== LOGIN GATE ==================== -->
+  <section id="login-screen" class="login-screen" aria-label="Вход во вселенную">
+    <div class="login-card">
+      <div class="login-badge">
+        <span class="sparkle">✨</span>
+        <span id="login-studio-name">LA creative agency</span>
+      </div>
+      <div class="login-emblem">
+        <img src="assets/frames/01_intro.jpg" alt="Dobby Cat Production" />
+      </div>
+      <h1 class="login-title">Вселенная Шаманистых</h1>
+      <p class="login-subtitle">
+        Личный кинозал и волшебная книга героев.<br />
+        Введите логин и пароль из приглашения.
+      </p>
+
+      <form id="login-form" class="login-form" autocomplete="off">
+        <label class="field">
+          <span>Логин</span>
+          <input id="login-input" type="text" placeholder="Например, shamanistye" required />
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <div class="password-wrap">
+            <input id="password-input" type="password" placeholder="Введите пароль" required />
+            <button type="button" id="toggle-pass" class="eye-btn" aria-label="Показать пароль">👁</button>
+          </div>
+        </label>
+        <p id="login-error" class="login-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block">
+          Открыть вселенную ✨
+        </button>
+      </form>
+
+      <div class="login-footer">
+        Нет доступа? Напишите в <a id="login-tg-link" href="https://t.me/wanderlust_design" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN PORTAL ==================== -->
+  <div id="portal" class="portal hidden">
+    <!-- Top sticky navigation -->
+    <header class="topbar">
+      <a href="#top" class="brand">
+        <img src="assets/frames/01_intro.jpg" alt="Logo" class="brand-thumb" />
+        <div class="brand-text">
+          <span class="brand-studio">LA creative agency</span>
+          <span class="brand-sub">Dobby Cat Production</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#characters">Герои</a>
+        <a href="#gallery">Кадры</a>
+        <a href="#movie">Мультфильм</a>
+        <a href="#episodes">Будущие серии</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="order-header-btn" class="btn btn-gold btn-sm">Заказать серию</button>
+        <button id="logout-btn" class="btn btn-ghost btn-sm" title="Выйти из кабинета">Выйти</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="hero-bg">
+          <img id="hero-bg-img" src="assets/frames/02_gang.jpg" alt="Герои Вселенной Шаманистых" />
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="container hero-content">
+          <div class="hero-pill">
+            <span>🎬</span> Личная мультвселенная · Сезон 1
+          </div>
+          <h1 id="hero-title" class="hero-title">Вселенная Шаманистых</h1>
+          <p id="hero-tagline" class="hero-tagline">
+            Волшебная 3D-история о любви Дани и Олеси, рассказанная с красного пуфа главным режиссёром — котом Добби и всей пушистой бандой.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-pill"><strong>7</strong> героев</div>
+            <div class="stat-pill"><strong>120</strong> кадров в сценарии</div>
+            <div class="stat-pill"><strong>06:55</strong> Full HD</div>
+            <div class="stat-pill stat-pill-gold"><strong>4</strong> будущие серии</div>
+          </div>
+          <div class="hero-cta">
+            <a href="#movie" class="btn btn-primary btn-lg">▶ Смотреть мультик</a>
+            <a href="#characters" class="btn btn-glass btn-lg">Познакомиться с героями</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHARACTERS SECTION -->
+      <section id="characters" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Действующие лица</span>
+            <h2>Карточки героев</h2>
+            <p>Нажмите на любого героя, чтобы открыть его характер, коронную цитату и полный лист персонажа.</p>
+          </div>
+          <div id="characters-grid" class="characters-grid"></div>
+        </div>
+      </section>
+
+      <!-- GALLERY SECTION -->
+      <section id="gallery" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Избранные моменты</span>
+            <h2>Лучшие кадры мультфильма</h2>
+            <p>Самые тёплые, смешные и сказочные сцены из утверждённой раскадровки — листайте на весь экран.</p>
+          </div>
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- MAIN MOVIE SECTION -->
+      <section id="movie" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Эпизод 1 · Открыт</span>
+            <h2 id="movie-title">«Свадьба Шаманистых»</h2>
+            <p>Первый полнометражный выпуск вашей семейной мультвселенной. Смотрите онлайн или скачайте оригинал в максимальном качестве.</p>
+          </div>
+
+          <div class="movie-showcase">
+            <div id="movie-player-box" class="movie-player-box">
+              <!-- JS renders VK iframe if vkEmbedUrl is set, otherwise a magical clickable cinema poster -->
+            </div>
+            <div class="movie-info">
+              <div class="movie-badges">
+                <span class="badge badge-open">✓ Доступен</span>
+                <span class="badge badge-meta" id="movie-duration">06:55</span>
+                <span class="badge badge-meta">Full HD 1080p</span>
+                <span class="badge badge-meta">3D-анимация</span>
+              </div>
+              <h3>От «Dobby Cat Production»</h3>
+              <p id="movie-desc">
+                Пока «кожаные» ушли на свадьбу, пять пушистых заговорщиков остаются дома. Главный режиссёр Добби с красного пуфа рассказывает всю правду: от легендарного сообщения на сайте знакомств и Хэллоуина до больницы за 150 тыщ, путешествия к хоббитам и самого трогательного предложения в мире.
+              </p>
+              <div class="movie-actions">
+                <a id="movie-watch-btn" href="https://disk.yandex.ru/i/pWPm-MB1s6dDGA" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+                  ↗ Открыть на Яндекс.Диске
+                </a>
+                <a id="movie-download-btn" href="https://disk.yandex.ru/i/pWPm-MB1s6dDGA" target="_blank" rel="noopener" class="btn btn-gold btn-lg">
+                  ⬇ Скачать оригинал
+                </a>
+              </div>
+              <p class="movie-note">
+                🎬 Смотрите прямо здесь — видео доступно только по вашей закрытой ссылке. А скачать файл в максимальном качестве Full HD можно на Яндекс.Диске (в России без VPN).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOCKED FUTURE EPISODES -->
+      <section id="episodes" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Продолжение следует</span>
+            <h2>Закрытые эпизоды вселенной</h2>
+            <p>Эти серии уже ждут своего часа! Выберите любой сюжет — и скоро он откроется прямо в вашем личном кинозале.</p>
+          </div>
+          <div id="episodes-grid" class="episodes-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="footer-brand">✨ LA creative agency</div>
+          <p class="footer-copy">Персональные 3D-мультфильмы и интерактивные мультвселенные для вашей семьи и событий.</p>
+        </div>
+        <div class="footer-links">
+          <a id="footer-tg" href="https://t.me/wanderlust_design" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Telegram</a>
+          <a id="footer-wa" href="https://wa.me/79153488350" target="_blank" rel="noopener" class="btn btn-glass btn-sm">WhatsApp</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== CHARACTER MODAL ==================== -->
+  <div id="char-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="char-modal-name">
+    <div class="modal-backdrop" data-close="char-modal"></div>
+    <div class="modal-dialog modal-char">
+      <button class="modal-close" data-close="char-modal" aria-label="Закрыть">✕</button>
+      <div class="modal-char-media">
+        <img id="char-modal-img" src="" alt="" />
+        <span id="char-modal-tag" class="char-modal-tag"></span>
+      </div>
+      <div class="modal-char-body">
+        <p id="char-modal-role" class="eyebrow"></p>
+        <h3 id="char-modal-name"></h3>
+        <blockquote id="char-modal-quote" class="char-quote"></blockquote>
+        <p id="char-modal-bio" class="char-bio"></p>
+        <div id="char-modal-traits" class="traits"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GALLERY LIGHTBOX ==================== -->
+  <div id="lightbox-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="modal-backdrop" data-close="lightbox-modal"></div>
+    <div class="modal-dialog modal-lightbox">
+      <button class="modal-close" data-close="lightbox-modal" aria-label="Закрыть">✕</button>
+      <button id="lb-prev" class="lb-nav lb-prev" aria-label="Предыдущий кадр">‹</button>
+      <button id="lb-next" class="lb-nav lb-next" aria-label="Следующий кадр">›</button>
+      <div class="lb-img-wrap">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lb-caption">
+        <span id="lb-scene" class="eyebrow"></span>
+        <h4 id="lightbox-title"></h4>
+        <p id="lb-desc"></p>
+        <span id="lb-counter" class="lb-counter"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDER EPISODE MODAL ==================== -->
+  <div id="order-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="modal-backdrop" data-close="order-modal"></div>
+    <div class="modal-dialog modal-order">
+      <button class="modal-close" data-close="order-modal" aria-label="Закрыть">✕</button>
+      <div class="order-icon">🎄</div>
+      <p class="eyebrow">Открыть новую серию</p>
+      <h3 id="order-modal-title">Заказать эпизод</h3>
+      <p id="order-modal-desc" class="order-desc">
+        Напишите студии — мы обсудим детали, ваши любимые шутки и добавим новую серию прямо в этот личный кинозал!
+      </p>
+      <div class="order-buttons">
+        <a id="order-tg-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-block">
+          ✈ Написать в Telegram
+        </a>
+        <a id="order-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-wa btn-block">
+          💬 Написать в WhatsApp
+        </a>
+      </div>
+      <p class="order-hint">Сообщение с названием выбранного эпизода подставится автоматически ✨</p>
+    </div>
+  </div>
+
+  <script src="data/universe.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
